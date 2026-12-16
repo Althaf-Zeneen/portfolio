@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Althaf Zeneen · Motion design for brands, launches and events</title>
+<meta name="description" content="Short brand films, title sequences, app promos and logo stings, made in Doha for clients anywhere.">
+<style>
+@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Variable.woff2);font-weight:100 900;font-display:swap}
+:root{--paper:#ECE7DC;--ink:#141414;--red:#F0421C;--line:rgba(20,20,20,.14);--m:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);color:var(--ink);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+header{padding:clamp(20px,3vw,32px) var(--m);display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.hero{padding:clamp(48px,10vw,140px) var(--m) clamp(36px,6vw,80px)}
+.hero h1{font-weight:600;font-size:clamp(40px,8.6vw,132px);line-height:.95;letter-spacing:-.035em;max-width:12ch}
+.hero h1 i{font-style:normal;color:var(--red)}
+.hero p{margin-top:clamp(20px,3vw,36px);font-size:clamp(17px,1.6vw,22px);line-height:1.45;max-width:46ch}
+.work{padding:0 var(--m)}
+.piece{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line);align-items:end}
+.film{position:relative;background:#111;aspect-ratio:16/9;overflow:hidden}
+.film video{width:100%;height:100%;display:block;object-fit:cover}
+.play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;border:0;background:var(--paper);color:var(--ink);padding:10px 16px 10px 12px;font:500 12px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.play i{width:0;height:0;border-left:10px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.film.on .play{display:none}
+.meta small{font-family:"Geist Mono",monospace;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+.meta h2{font-weight:600;font-size:clamp(26px,3.2vw,46px);line-height:1.02;letter-spacing:-.025em;margin:12px 0 14px}
+.meta p{font-size:16px;line-height:1.5;max-width:40ch}
+.meta .label{margin-top:12px;font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.meta .label b{color:var(--red)}
+.services{padding:clamp(48px,7vw,110px) var(--m);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(18px,3vw,48px)}
+.services h3{font-weight:600;font-size:clamp(26px,3.2vw,46px);letter-spacing:-.025em;line-height:1.02}
+.services ul{list-style:none;padding:0}
+.services li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.6vw,22px)}
+.services li span{font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.08em;white-space:nowrap;align-self:center}
+.services .note{margin-top:16px;font-size:14px;line-height:1.5;opacity:.75;max-width:60ch}
+footer{padding:clamp(40px,6vw,90px) var(--m) clamp(28px,4vw,48px);background:var(--ink);color:var(--paper)}
+footer h3{font-weight:600;font-size:clamp(32px,6vw,92px);letter-spacing:-.035em;line-height:.98;max-width:14ch}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(24px,4vw,48px)}
+footer a{font-size:clamp(17px,1.6vw,22px);text-underline-offset:5px}
+footer .fine{margin-top:clamp(32px,5vw,64px);font-size:13px;line-height:1.5;opacity:.6;max-width:70ch}
+@media (max-width:760px){.piece,.services{grid-template-columns:minmax(0,1fr)}.piece{align-items:start}header .mono:last-child{display:none}}
+</style>
+</head>
+<body>
+<header><span class="mono">Althaf Zeneen</span><span class="mono">Motion design · Doha, working worldwide</span></header>
+<section class="hero">
+  <h1>Short films that make a brand <i>move.</i></h1>
+  <p>Title sequences, launch films, app promos, logo stings and ad sets. Designed to the second, built in code and 3D, delivered in every size your campaign needs.</p>
+</section>
+<main class="work">
+    <article class="piece">
+      <div class="film" data-film>
+        <video src="films/F01-form-design-week.mp4" poster="films/F01-form-design-week.jpg" preload="none" playsinline loop muted></video>
+        <button type="button" class="play" aria-label="Play FORM, Doha Design Week with sound"><i></i><span>Play with sound</span></button>
+      </div>
+      <div class="meta">
+        <small>01 · Event opener / title sequence · 17 s</small>
+        <h2>FORM, Doha Design Week</h2>
+        <p>Made for: Event agencies and conference organisers. Code (HyperFrames, canvas), sound synthesised in code.</p>
+        <p class="label">Invented brand, self-initiated</p>
+      </div>
+    </article>
+</main>
+<section class="services">
+  <h3>What you can order</h3>
+  <div>
+    <ul><li>Logo sting<span>from $180</span></li><li>Kinetic-type ad<span>from $320</span></li><li>Product film<span>from $550</span></li><li>App or interface promo<span>from $550</span></li><li>Explainer (per 30 s)<span>from $450</span></li><li>Social ad set<span>from $380</span></li><li>Event opener<span>from $450</span></li><li>Data story<span>from $420</span></li></ul>
+    <p class="note">Two rounds of changes are included. Every piece is delivered in the sizes you need (16:9, 9:16, 1:1) with its own sound. Rush delivery in under 72 hours is possible.</p>
+  </div>
+</section>
+<footer>
+  <h3>Have a launch, an event or an app to show?</h3>
+  <div class="row"><span>Reply to the message this link came in. I answer within a day.</span></div>
+  <p class="fine">Self-initiated work. Pieces marked "invented brand" use brands made up for the piece. A piece marked "concept" uses a real brand's name to show an idea; that brand did not commission it and is not a client.</p>
+</footer>
+<script>
+for (const f of document.querySelectorAll('[data-film]')) {
+  const v = f.querySelector('video');
+  // a quiet moving preview when the piece scrolls into view; one tap plays it from the start with sound
+  new IntersectionObserver(([e]) => { if (f.classList.contains('on')) return; if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); } else v.pause(); }, { threshold: .5 }).observe(f);
+  f.querySelector('.play').addEventListener('click', () => { f.classList.add('on'); v.loop = false; v.muted = false; v.controls = true; v.currentTime = 0; v.play(); });
+}
+</script>
+</body>
+</html>
