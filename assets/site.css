@@ -110,6 +110,10 @@ figcaption b{color:var(--red);margin-right:8px}
 .next a{text-decoration:none;font-weight:600;font-size:clamp(28px,4.4vw,68px);letter-spacing:-.035em;line-height:1}
 .next a:hover{color:var(--red)}
 .status{display:inline-block;margin-left:10px;color:var(--mut)}
+/* a picture-led project page: one large picture, then its smaller views, at the shape they were rendered in */
+.stack figure,.stack .two,.stack .three{margin-top:clamp(12px,1.6vw,22px)}
+.stack p+figure{margin-top:clamp(22px,3vw,36px)}
+.wide16 img{aspect-ratio:16/9;object-fit:cover}
 /* ---------- arriving on scroll (no bounce, no loop) ---------- */
 .rise{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
 .rise.in{opacity:1;transform:none}
