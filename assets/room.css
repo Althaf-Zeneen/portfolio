@@ -1,0 +1,189 @@
+/* room.css - the dark "Screening room" site (his pick, 2026-12-17), in the order he asked for the same day:
+   a first screen that says what the studio solves and shows every service at once, then one band per service (motion graphics
+   and videos, events, exhibitions, trophies and custom gifts, all of it together), each arriving with a change of colour.
+   The change of colour: a band lies over the tail of the band before it, and its top edge rises in columns of different heights
+   that level into one line (the rising bars of the FORM film). The page scrolls freely; no film is tied to the scroll.
+   Loaded after site.css (and case.css) on every page of the new site. Typefaces: Geist and Geist Mono (OFL). */
+:root{--bone:#ECE7DC;--room:#0b0b0a;--verm:#E8401B;--tail:34svh}
+body.room{background:var(--room);color:var(--bone);--bg:var(--room);--fg:var(--bone);--line:rgba(236,231,220,.16);--mut:rgba(236,231,220,.6);--m:clamp(18px,3.2vw,48px);font-weight:400}
+html:has(body.room){background:var(--room)}
+.room a{text-decoration:none}
+.room .preview{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;padding:6px var(--m);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---- the bar ---- */
+.hud{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;height:62px;padding:0 var(--m);color:var(--bone);transition:background .4s ease}
+.hud.solid{background:color-mix(in srgb,var(--room) 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.hud b{font-weight:700;font-size:17px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:14px}
+.hud b span{font-size:10.5px;opacity:.56;font-weight:500}
+.hud nav{display:flex;gap:clamp(12px,2vw,28px);align-items:center}
+.hud nav a{min-height:44px;display:inline-flex;align-items:center}
+/* ---- the first screen: one sentence, one action, one line of proof, and one composition of four signs ---- */
+.first{position:relative;z-index:1;min-height:calc(100svh + var(--tail));display:grid;grid-template-rows:auto 1fr auto;gap:clamp(14px,2.4svh,26px);padding:calc(62px + clamp(10px,2.6svh,30px)) var(--m) calc(var(--tail) + 18px);background:var(--room)}
+.lede{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px var(--m);align-items:end}
+.lede h1{font-weight:800;font-size:clamp(40px,6.4vw,104px);line-height:.92;letter-spacing:-.055em;max-width:14ch}
+.lede h1 i{font-style:normal;color:var(--verm)}
+.lede .side{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.lede .side p{color:var(--mut);max-width:40ch;font-size:clamp(15px,1.25vw,18px);line-height:1.42}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer;transition:background .5s cubic-bezier(.2,.7,.1,1),color .5s cubic-bezier(.2,.7,.1,1),transform .5s cubic-bezier(.2,.7,.1,1)}
+.btn.solid{background:var(--verm);color:#fff;border-color:var(--verm)}
+.btn:hover{transform:translateY(-2px)}
+.mosaic{align-self:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.8vw,12px);min-height:0}
+.mosaic.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.mosaic.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.panel .box{position:relative;display:block;min-height:clamp(180px,34svh,420px);overflow:hidden;background:#151514;clip-path:inset(0 round 4px)}
+.panel .box>*{position:absolute;inset:0;width:100%;height:100%}
+.panel video,.panel img,.panel svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.panel:hover video,.panel:hover img,.panel:hover svg{transform:scale(1.03)}
+.panel .cap{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:11px;line-height:1.35;color:var(--bone)}
+.panel .cap b{color:var(--verm);font-weight:500}
+.proof{display:flex;gap:clamp(18px,4vw,64px);flex-wrap:wrap;padding-top:2px}
+.proof div{display:flex;align-items:baseline;gap:10px}
+.proof b{font-weight:800;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:1.2ch}
+.proof span{font-size:10.5px;color:var(--mut)}
+/* one treatment for the walkthrough tiles, so three pictures read as one set; the real colour comes back under the pointer */
+.duo{display:block}
+.duo video,.duo img{filter:grayscale(1) contrast(1.18) brightness(.92);transition:filter .7s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}
+.duo:after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .7s cubic-bezier(.2,.7,.1,1)}
+.duo.red:after{background:var(--verm);mix-blend-mode:multiply}
+.duo.ink:after{background:linear-gradient(180deg,transparent 55%,rgba(11,11,10,.5))}
+.panel:hover .duo video,.panel:hover .duo img{filter:none}
+.panel:hover .duo:after{opacity:0}
+/* the curtain: on arrival the page is uncovered by the same columns that change the colour further down */
+.curtain{position:fixed;inset:0;z-index:60;display:flex;pointer-events:none}
+.curtain i{flex:1;background:var(--verm);transform-origin:50% 0;animation:curtainUp .9s cubic-bezier(.7,0,.2,1) both}
+.curtain i:nth-child(1){animation-delay:.18s}.curtain i:nth-child(2){animation-delay:.02s}.curtain i:nth-child(3){animation-delay:.26s}.curtain i:nth-child(4){animation-delay:.1s}.curtain i:nth-child(5){animation-delay:.32s}.curtain i:nth-child(6){animation-delay:.14s}
+@keyframes curtainUp{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+/* a fine grain over the whole page, so the dark is not flat */
+.grain{position:fixed;inset:0;z-index:25;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the pointer's "View" */
+.peek{position:fixed;left:0;top:0;z-index:50;pointer-events:none;margin:-34px 0 0 -34px;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--bone);color:#131313;font-size:10px;opacity:0;scale:.4;transition:opacity .35s ease,scale .45s cubic-bezier(.2,.7,.1,1)}
+.peek.on{opacity:1;scale:1}
+/* words that sharpen out of a blur */
+.words .w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.22em);transition:opacity .7s ease var(--d),filter .8s ease var(--d),transform .9s cubic-bezier(.2,.7,.1,1) var(--d)}
+.words.seen .w{opacity:1;filter:none;transform:none}
+.lede h1.words .w{transition-delay:calc(.55s + var(--d))}
+/* the moving signs of the first screen (tools\panels.py): six seconds, eased, the three never empty at the same moment */
+.pv *{transform-box:fill-box}
+.pv-bar{transform-origin:50% 100%;animation:pvRise 6s cubic-bezier(.2,.7,.1,1) infinite;animation-delay:calc(var(--i)*.09s)}
+.pv-beam{transform-origin:50% 0;animation:pvSweep 6s cubic-bezier(.45,0,.55,1) infinite}
+.pv-dot{animation:pvDot 6s cubic-bezier(.2,.7,.1,1) infinite;animation-delay:calc(.4s + var(--i)*.03s)}
+.pv-draw{stroke-dashoffset:0;animation:pvDraw 6s cubic-bezier(.6,0,.2,1) infinite;animation-delay:-2s}
+.pv-wall{transform-origin:0 50%;animation:pvWall 6s cubic-bezier(.2,.7,.1,1) infinite;animation-delay:calc(-2s + var(--i)*.14s)}
+.pv-pop{transform-origin:50% 50%;animation:pvPop 6s cubic-bezier(.2,.7,.1,1) infinite;animation-delay:calc(-2s + var(--i)*.14s)}
+.pv-part{animation:pvDrop 6s cubic-bezier(.2,.7,.1,1) infinite;animation-delay:calc(-4s + var(--i)*.13s)}
+.pv-orbit{transform-box:view-box;transform-origin:135px 128px;animation:pvSpin 3s linear infinite}
+@keyframes pvRise{0%{transform:scaleY(0)}14%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes pvSweep{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes pvDot{0%{opacity:0;transform:translateY(7px)}12%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(7px)}}
+@keyframes pvDraw{0%{stroke-dashoffset:832}24%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-832}}
+@keyframes pvWall{0%,14%{transform:scaleX(0)}30%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes pvPop{0%,18%{transform:scale(0)}34%,90%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes pvDrop{0%{opacity:0;transform:translateY(-46px)}15%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-46px)}}
+@keyframes pvSpin{to{transform:rotate(360deg)}}
+/* ---- a band: one service, one colour. Its heading starts below the deepest column, so the rising edge never cuts it ---- */
+.band{position:relative;margin-top:calc(-1*var(--tail));padding:calc(var(--tail) + clamp(40px,6svh,72px)) var(--m) calc(var(--tail) + clamp(48px,7vw,110px));will-change:clip-path}
+.b-dark{background:var(--room);color:var(--bone);--line:rgba(236,231,220,.16);--mut:rgba(236,231,220,.6)}
+.b-verm{background:var(--verm);color:#131313;--line:rgba(19,19,19,.28);--mut:rgba(19,19,19,.74)}
+.b-bone{background:var(--bone);color:#131313;--line:rgba(19,19,19,.18);--mut:rgba(19,19,19,.66)}
+.bh{max-width:min(100%,1080px);margin-bottom:clamp(28px,4.4vw,60px)}
+.bh h2{font-weight:800;font-size:clamp(34px,5.6vw,92px);line-height:.94;letter-spacing:-.05em;margin-top:14px;max-width:16ch}
+.bh>p{margin-top:20px;max-width:60ch;font-size:clamp(16px,1.35vw,20px);line-height:1.42;color:var(--mut)}
+.verm{color:var(--verm)}
+.b-verm .verm{color:#131313}
+.gets{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.gets li{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;line-height:1.2}
+.gets li.mono{border:0;padding-left:0;font-size:11px;color:var(--mut);align-self:center}
+/* what you have, what you get */
+.svc{border-top:2px solid currentColor}
+.svc-h{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px;color:var(--mut)}
+.svc a{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:baseline;padding:clamp(12px,2svh,22px) 0;border-bottom:1px solid var(--line);transition:padding .6s cubic-bezier(.2,.7,.1,1)}
+.svc a:hover{padding-left:12px}
+.svc b{font-weight:800;font-size:clamp(20px,2.5vw,38px);letter-spacing:-.04em;line-height:1.04}
+.svc a>span:last-child{font-size:clamp(16px,1.6vw,23px);line-height:1.25;letter-spacing:-.015em}
+.svc i{display:block;font-style:normal;margin-top:8px;font-size:11px;color:var(--mut)}
+/* motion: one card per kind of film */
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px) clamp(12px,1.8vw,28px)}
+.kcard .pic{display:block;overflow:hidden;background:#DAD8CE;clip-path:inset(0 round 4px)}
+.kcard video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.kt{margin-top:14px}
+.kt h3{font-weight:800;font-size:clamp(22px,2.4vw,36px);letter-spacing:-.04em;line-height:1;margin:10px 0 8px}
+.kt p{color:var(--mut);max-width:44ch;font-size:16px}
+.go{display:inline-block;margin-top:12px;padding-bottom:3px;border-bottom:1px solid currentColor}
+/* a kept place (private preview only): the kind's name, set large, on a quiet field with one slow line */
+.kcard.hold .ph{position:relative;aspect-ratio:16/9;background:#141413;box-shadow:inset 0 0 0 1px rgba(236,231,220,.14);display:grid;place-items:center;clip-path:inset(0 round 4px)}
+.kcard.hold .ph b{font-weight:800;font-size:clamp(22px,3.2vw,50px);letter-spacing:-.045em;color:rgba(236,231,220,.2);text-align:center;padding:0 16px;line-height:1}
+.kcard.hold .ph i{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--verm);opacity:.7;animation:phScan 5s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes phScan{from{left:6%}to{left:94%}}
+.kcard.hold .go{border:0;color:var(--mut)}
+.kcard.hold h3{color:var(--mut)}
+/* the awards and gifts of an event: a sign of the trophy beside the designs */
+.handover{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,52px);align-items:start;margin-top:clamp(48px,7vw,110px);padding-top:clamp(26px,3.4vw,44px);border-top:2px solid currentColor}
+.hsign{position:relative;aspect-ratio:9/14;overflow:hidden;clip-path:inset(0 round 4px)}
+.hsign svg{position:absolute;inset:0;width:100%;height:100%}
+.handover h3{font-weight:800;font-size:clamp(26px,3.4vw,54px);letter-spacing:-.045em;line-height:.98;margin:12px 0 14px;max-width:20ch}
+.handover p{color:var(--mut);max-width:56ch;margin-bottom:clamp(20px,2.6vw,34px)}
+/* events, exhibitions, gifts: a walkthrough film plays in its tile */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,44px) clamp(10px,1.6vw,24px)}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles a{display:block}
+.tiles .pic{display:block;overflow:hidden;background:#111;clip-path:inset(0 round 4px)}
+.tiles img,.tiles video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+/* a walkthrough film carries a small caption in its lower third: the tile shows the film slightly enlarged from the top, so only footage is seen */
+.tiles video,.duo video{transform:scale(1.22);transform-origin:50% 0}
+.tiles a:hover video,.panel:hover .duo video{transform:scale(1.26)}
+.tiles.four img{aspect-ratio:4/5}
+.tiles a:hover img,.tiles a:hover video{transform:scale(1.02)}
+.tiles small{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+.tiles small b{display:block;font-weight:700;font-size:17px;letter-spacing:-.01em;color:inherit}
+.b-bone .tiles small b,.b-verm .tiles small b{color:#131313}.b-dark .tiles small b{color:var(--bone)}
+.all{display:inline-block;margin-top:clamp(22px,3vw,40px);padding-bottom:4px;border-bottom:1px solid currentColor}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
+.how div{border-top:2px solid currentColor;padding-top:14px}
+.how b{display:block;font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.025em;margin:10px 0 8px;line-height:1.05}
+.how p{color:var(--mut);font-size:16px}
+/* the contact: the last band */
+.rfoot{padding-bottom:34px}
+.rfoot h2{font-weight:800;font-size:clamp(40px,8vw,132px);line-height:.9;letter-spacing:-.055em;max-width:13ch}
+.rfoot h2 i{font-style:normal;color:var(--verm)}
+.rfoot .row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:clamp(24px,3.4vw,44px);font-size:clamp(17px,1.6vw,22px)}
+.rfoot .row a{text-decoration:underline;text-underline-offset:5px}
+.rfoot .fine{margin-top:clamp(40px,6vw,80px);font-size:13px;line-height:1.5;color:var(--mut);max-width:78ch}
+.rfoot .end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut)}
+.room .rise{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
+.room .rise.in,.room .rise.seen{opacity:1;transform:none}
+/* the preview strip (private preview only) must not cover the first screen it sits on */
+body.room:has(.preview) .proof{padding-bottom:30px}
+/* ---- the other pages of the site in the same room: the spaces archive, a space's page, a film's case study ---- */
+body.room .bar-top{background:color-mix(in srgb,var(--room) 88%,transparent)}
+body.room .bar-top a.mono:first-child{font:700 17px Geist,sans-serif;letter-spacing:-.01em;text-transform:none}
+body.room .sec h2,body.room .tile h3,body.room .hero h1,body.room .foot h2{font-weight:800;letter-spacing:-.045em}
+body.room .chips button.on{background:var(--bone);color:var(--room);border-color:var(--bone)}
+body.room .foot{background:var(--room);border-top:1px solid var(--line)}
+/* a film's case study: one dark room; the film's own frames are the only light */
+body.room .case .c-paper,body.room .case .c-ink,body.room .case .c-hero{background:var(--room);color:var(--bone);--ink:#ECE7DC;--paper:#0b0b0a;--fg:#ECE7DC;--line:rgba(236,231,220,.16);--mut:rgba(236,231,220,.6)}
+body.room .case .c-hero h1,body.room.dark .case section h2,body.room .c-pair h3,body.room .c-col b,body.room .c-beats b,body.room .c-face b{font-weight:800;letter-spacing:-.04em}
+body.room .c-stage .play{background:var(--bone);color:var(--room)}
+body.room .c-tag.no{background:var(--room);color:var(--bone);box-shadow:0 0 0 1px rgba(236,231,220,.4)}
+body.room .c-share{outline-color:rgba(236,231,220,.3)}
+@media (prefers-reduced-motion:reduce){
+  .first{min-height:0;padding-bottom:40px}
+  .band{margin-top:0;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px);clip-path:none!important}
+  .room .rise{opacity:1;transform:none;transition:none}
+  .pv *,.kcard.hold .ph i{animation:none!important}
+  .curtain{display:none}.words .w{opacity:1;filter:none;transform:none;transition:none}
+}
+@media (max-width:820px){
+  .hud nav a.opt,.hud b span{display:none}
+  .first{grid-template-rows:auto auto auto}
+  .lede{grid-template-columns:minmax(0,1fr)}
+  .lede h1{font-size:clamp(40px,13vw,60px)}
+  .mosaic,.mosaic.n3,.mosaic.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel .box{min-height:0;aspect-ratio:5/6}
+  .mosaic.n3 .panel:first-child{grid-column:1/-1}.mosaic.n3 .panel:first-child .box{aspect-ratio:16/9}
+  .svc-h{display:none}
+  .svc a{grid-template-columns:30px minmax(0,1fr)}.svc a>span:last-child{grid-column:2}
+  .kgrid{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:minmax(0,1fr)}.tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how{grid-template-columns:minmax(0,1fr)}
+  .handover{grid-template-columns:minmax(0,1fr)}.hsign{max-width:46%;aspect-ratio:9/12}
+}
