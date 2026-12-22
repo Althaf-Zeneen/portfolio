@@ -60,7 +60,7 @@ a{color:inherit;text-decoration:none}
 .hint{position:fixed;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);color:var(--mut);display:flex;gap:10px;align-items:center;transition:opacity .4s}
 .hint i{display:block;width:1px;height:26px;background:var(--fg);transform-origin:top;animation:drop 1.8s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes drop{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.track section{height:62vh}
+.track section{height:48vh}
 .track section:first-child{height:100vh}
 .fall{display:none}
 .past .card,.past .tag,.past .count,.past .hint{opacity:0!important;pointer-events:none!important}
@@ -81,6 +81,11 @@ a{color:inherit;text-decoration:none}
 .films{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 36px;margin-top:72px}
 .film .pic,.post .pic{position:relative;overflow:hidden;border-radius:6px;background:#111}
 .film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+/* a showpiece leads the films at full width; on a phone its tall cut plays */
+.film.lead{grid-column:1/-1}.film.lead video{aspect-ratio:16/9}
+.lt{display:grid;grid-template-columns:5fr 6fr auto;gap:24px 36px;align-items:start}
+.film.lead h3{font-size:clamp(38px,5vw,80px);font-weight:750;letter-spacing:-.05em;line-height:.95}
+.lt p:not(.lab){color:var(--mut);max-width:56ch;margin-top:16px}.lt .btn{margin-top:18px}
 .play{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(5,5,5,.72);color:var(--fg);cursor:pointer;backdrop-filter:blur(6px)}
 .play i{width:0;height:0;border-left:9px solid var(--fg);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .on .play{display:none}
@@ -119,6 +124,12 @@ a{color:inherit;text-decoration:none}
 .ev h3{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-top:6px;line-height:1.2}
 .ev p{color:var(--dim);margin-top:6px;font-size:10px}
 .more{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px}
+/* more work: five groups, one row each (tools/home_more.py) */
+.mgs{margin-top:56px;border-bottom:1px solid var(--line)}
+.mg{display:grid;grid-template-columns:44px minmax(0,1fr) 110px minmax(0,46%);gap:20px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
+.mg>span.mono{color:var(--red)}.mg b{font-weight:720;font-size:clamp(26px,3.3vw,54px);letter-spacing:-.045em;line-height:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mg:hover b{transform:translateX(14px)}.mg>i{font-style:normal;color:var(--mut)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.82;transition:opacity .3s}.mg:hover .tri img{opacity:1}
 /* CV */
 .cl{margin-top:48px;max-width:900px}.cl h4{color:var(--red);margin-bottom:12px}.cl p{font-size:20px;line-height:1.55;font-weight:500}
 .cv{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:40px}
@@ -167,7 +178,9 @@ a{color:inherit;text-decoration:none}
   .count,.hint{display:none}
   .kinds,.films,.evs,.cv{grid-template-columns:1fr}
   .feed{grid-template-columns:minmax(0,360px)}
+  .mg{grid-template-columns:1fr auto;gap:10px 16px;padding:18px 0}.mg>span.mono{display:none}.mg b{font-size:28px}.tri{grid-column:1/-1}
   .films{gap:48px}
+  .lt{grid-template-columns:1fr;gap:0}.lt .btn{justify-self:start}.film.lead video{aspect-ratio:9/16}
   .nogl .fall{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -180,7 +193,7 @@ a{color:inherit;text-decoration:none}
 
 <header class="bar">
   <a class="me" href="#top"><b>Althaf Seneen</b><span class="mono">Designer: motion, 3D, events</span></a>
-  <nav class="mono"><a class="opt" href="#films">Films</a><a class="opt" href="#social">Social</a><a class="opt" href="#events">3D</a><a href="#cv">CV</a><a href="#contact">Contact</a><span class="avail"><i></i>Available</span></nav>
+  <nav class="mono"><a href="#work">Work</a><a class="opt" href="#films">Films</a><a class="opt" href="#social">Social</a><a class="opt" href="#events">3D</a><a href="#cv">CV</a><a href="#contact">Contact</a><span class="avail"><i></i>Available</span></nav>
 </header>
 
 <div class="card on" data-g="hero" id="top">
@@ -188,7 +201,7 @@ a{color:inherit;text-decoration:none}
   <div class="who mono">Designer: motion, 3D, events</div>
   <h1 id="line">One designer. Three crafts, each in depth.</h1>
   <p id="sub">Working across motion, 3D and events used to mean going shallow on all three. An AI-integrated workflow takes out the hand-offs, so each craft gets a specialist&#x27;s attention.</p>
-  <div class="row"><a class="btn" href="#" data-turn>Turn the ring ↓</a><a class="btn q" href="#cv">CV</a><a class="btn q" href="mailto:althafseneen@gmail.com">Email</a></div>
+  <div class="row"><a class="btn" href="#work">See all 58 works</a><a class="btn q" href="#" data-turn>Turn the ring ↓</a><a class="btn q" href="#cv">CV</a><a class="btn q" href="mailto:althafseneen@gmail.com">Email</a></div>
 </div>
 <div class="card" data-g="0"><div class="k mono"><i></i>Motion · Brand and product ads</div><h2>The Winter Edit, Meridian Galleria</h2>
   <p>A mall&#x27;s winter campaign told as a walk through its arcade: every line of the offer sits in a gold arch, and the camera flies through each arch into the next.</p><dl class="cr mono"><dt>Role</dt><dd>Concept, design, animation and sound, made in-house</dd><dt>Made</dt><dd>Built in code (HyperFrames) with an AI-integrated workflow; sound: strings take made with ElevenLabs music, cut, stopped and finished in code</dd></dl>
@@ -219,9 +232,132 @@ a{color:inherit;text-decoration:none}
 <div class="hint mono"><i></i>Scroll</div>
 <div class="fall" aria-label="The work on the ring"></div>
 
-<main class="track" aria-hidden="true"></main>
+<main class="track" aria-hidden="true"><section></section><section></section><section></section><section></section><section></section><section></section><section></section><section></section><section></section></main>
 
 <div class="after">
+<section class="sec wall" id="work">
+<style>
+.wall{padding-top:clamp(56px,6vw,96px)}
+.wtop{display:grid;grid-template-columns:1fr auto;gap:20px 48px;align-items:end}
+.wtop p{color:var(--mut);max-width:34ch;font-size:clamp(15px,1.15vw,18px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 26px}
+.chips button{min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);font:500 14.5px/1 Geist,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .25s,color .25s}
+.chips button i{font:500 11px "Geist Mono",monospace;font-style:normal;opacity:.7;margin-left:4px}
+.chips button:hover{color:var(--fg)}.chips button[aria-pressed=true]{background:var(--fg);color:#111110;border-color:var(--fg)}
+.wg{--c:6;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:calc((100vw - 2*var(--m) - (var(--c) - 1)*10px)/var(--c)*.5625 + 50px);grid-auto-flow:dense;gap:10px}
+.wg a{display:flex;flex-direction:column;min-width:0}
+.wg a.L,.wg a.G{grid-column:span 2;grid-row:span 2}.wg a.w{grid-column:span 2}.wg a[hidden]{display:none}
+.wg .p{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:4px;background:#121211}
+.wg img,.wg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wg a:hover img,.wg a:hover video{transform:scale(1.035)}
+.wg b,.wg small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg b{font-weight:600;font-size:13.5px;letter-spacing:-.012em;line-height:18px;margin-top:7px;transition:color .2s}.wg a:hover b{color:var(--red)}
+.wg small{color:var(--dim);font-size:12px;line-height:16px;height:21px}
+.wmore{display:none}.wnote{color:var(--dim);font-size:14px;margin-top:24px;max-width:70ch}
+@media (max-width:1100px){.wg{--c:4}}
+@media (max-width:760px){
+.wtop{grid-template-columns:1fr}.chips{gap:7px;margin:24px 0 20px}.chips button{padding:0 14px;font-size:14px}
+.wg{--c:2}
+.wg.short a.x{display:none}.wg.short+.wmore{display:flex;width:100%;justify-content:center;margin-top:22px;cursor:pointer}
+}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+</style>
+  <div class="eye mono"><i></i>All the work</div>
+  <div class="wtop"><h2 class="big">58 works on one wall.</h2><p>Films, launch nights, stands, car displays and trophies. Tap one to open it.</p></div>
+  <div class="chips" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All <i>58</i></button><button type="button" data-f="motion" aria-pressed="false">Motion <i>20</i></button><button type="button" data-f="event" aria-pressed="false">Launches and events <i>18</i></button><button type="button" data-f="stand" aria-pressed="false">Stands <i>12</i></button><button type="button" data-f="car" aria-pressed="false">Car displays <i>15</i></button><button type="button" data-f="gift" aria-pressed="false">Trophies and gifts <i>8</i></button></div>
+  <div class="wg short">
+<a href="work/qatar-airways-stand/index.html" data-c="stand"><span class="p"><img src="ring/wall/qatar-airways.webp" alt="" loading="lazy" decoding="async"></span><b>Qatar Airways stand</b><small>Exhibition stand</small></a>
+<a href="#f-F03-souq-winter-edit" data-c="motion"><span class="p"><video data-src="ring/wall/winter-edit.mp4" poster="ring/wall/winter-edit.webp" muted loop playsinline preload="none"></video></span><b>The Winter Edit</b><small>Season campaign ad</small></a>
+<a href="more.html#jetour-fun" data-c="car event" class="L"><span class="p"><img src="ring/wall/jetour-fun.webp" alt="" loading="lazy" decoding="async"></span><b>Jetour Fun Zone</b><small>Family activation, outdoors</small></a>
+<a href="#f-F01-form-design-week" data-c="motion"><span class="p"><video data-src="ring/wall/form.mp4" poster="ring/wall/form.webp" muted loop playsinline preload="none"></video></span><b>FORM, Doha Design Week</b><small>Title sequence</small></a>
+<a href="more.html#gold-trophy" data-c="motion gift"><span class="p"><video data-src="ring/wall/gold-trophy.mp4" poster="ring/wall/gold-trophy.webp" muted loop playsinline preload="none"></video></span><b>Gold on black rock</b><small>Trophy film</small></a>
+<a href="work/breast-cancer-awareness-event/index.html" data-c="event"><span class="p"><img src="ring/wall/breast-cancer.webp" alt="" loading="lazy" decoding="async"></span><b>Breast Cancer Awareness</b><small>Awareness event</small></a>
+<a href="more.html#mclaren" data-c="car"><span class="p"><img src="ring/wall/mclaren.webp" alt="" loading="lazy" decoding="async"></span><b>McLaren wave wall</b><small>Prize-car display</small></a>
+<a href="ring/told/can/index.html" data-c="motion"><span class="p"><video data-src="ring/wall/can.mp4" data-poster="ring/wall/can.webp" muted loop playsinline preload="none"></video></span><b>Death Grip</b><small>Product ad concept</small></a>
+<a href="ring/told/gs7/index.html" data-c="event"><span class="p"><img src="ring/wall/gs7.webp" alt="" loading="lazy" decoding="async"></span><b>GAC GS7 launch night</b><small>Car launch</small></a>
+<a href="#f-F20-tally-phone-turns" data-c="motion"><span class="p"><video data-src="ring/wall/tally-turns.mp4" data-poster="ring/wall/tally-turns.webp" muted loop playsinline preload="none"></video></span><b>Tally: The phone turns</b><small>App launch film</small></a>
+<a href="more.html#xiaomi" data-c="stand"><span class="p"><img src="ring/wall/xiaomi.webp" alt="" loading="lazy" decoding="async"></span><b>Walk into the logo</b><small>Xiaomi, three stands</small></a>
+<a href="ring/told/trophy/index.html" data-c="gift"><span class="p"><img src="ring/wall/city-trophy.webp" alt="" loading="lazy" decoding="async"></span><b>City trophy and its box</b><small>Trophy</small></a>
+<a href="ring/told/oo/index.html" data-c="event"><span class="p"><img src="ring/wall/oo.webp" alt="" loading="lazy" decoding="async"></span><b>Ooredoo Family Day</b><small>Stage for a whole lawn</small></a>
+<a href="more.html#cubes" data-c="motion event"><span class="p"><video data-src="ring/wall/cubes.mp4" data-poster="ring/wall/cubes.webp" muted loop playsinline preload="none"></video></span><b>The car in the cloud</b><small>Reveal concept</small></a>
+<a href="more.html#gwm-hall" data-c="stand car"><span class="p"><img src="ring/wall/gwm-hall.webp" alt="" loading="lazy" decoding="async"></span><b>GWM, three stands</b><small>Exhibition stand</small></a>
+<a href="more.html#cookies" data-c="motion" data-up="1"><span class="p"><video data-src="ring/wall/cookies.mp4" data-poster="ring/wall/cookies.webp" muted loop playsinline preload="none" style="object-position:50% 62%"></video></span><b>Just our crazy cookies</b><small>Food ad, vertical</small></a>
+<a href="work/iums-conference/index.html" data-c="event"><span class="p"><img src="ring/wall/iums.webp" alt="" loading="lazy" decoding="async"></span><b>IUMS conference</b><small>Conference stage</small></a>
+<a href="more.html#fortuner" data-c="car"><span class="p"><img src="ring/wall/fortuner.webp" alt="" loading="lazy" decoding="async"></span><b>City side, desert side</b><small>Toyota mall display</small></a>
+<a href="#f-F17-winter-edit-on-the-beat" data-c="motion"><span class="p"><video data-src="ring/wall/beat.mp4" data-poster="ring/wall/beat.webp" muted loop playsinline preload="none"></video></span><b>Winter Edit: On the beat</b><small>Kinetic-type ad</small></a>
+<a href="work/mannai-techhub-stands/index.html" data-c="stand"><span class="p"><img src="ring/wall/mannai.webp" alt="" loading="lazy" decoding="async"></span><b>Mannai TechHub</b><small>Exhibition stand</small></a>
+<a href="more.html#fj-stage" data-c="motion event"><span class="p"><video data-src="ring/wall/fj-stage.mp4" data-poster="ring/wall/fj-stage.webp" muted loop playsinline preload="none"></video></span><b>FJ Cruiser, four stages</b><small>Launch walkthroughs</small></a>
+<a href="more.html#towers" data-c="motion gift"><span class="p"><video data-src="ring/wall/towers.mp4" data-poster="ring/wall/towers.webp" muted loop playsinline preload="none"></video></span><b>Two silver towers</b><small>Trophy film</small></a>
+<a href="more.html#ramadan" data-c="event" class="L"><span class="p"><img src="ring/wall/ramadan.webp" alt="" loading="lazy" decoding="async"></span><b>A tent for Ramadan</b><small>Seasonal seating</small></a>
+<a href="work/education-above-all-stand/index.html" data-c="stand"><span class="p"><img src="ring/wall/education.webp" alt="" loading="lazy" decoding="async"></span><b>Education Above All</b><small>Exhibition stand</small></a>
+<a href="#f-F04-tally-app-promo" data-c="motion" class="x"><span class="p"><video data-src="ring/wall/tally.mp4" data-poster="ring/wall/tally.webp" muted loop playsinline preload="none"></video></span><b>Tally</b><small>App launch film</small></a>
+<a href="more.html#tennis" data-c="car event" class="x"><span class="p"><img src="ring/wall/tennis.webp" alt="" loading="lazy" decoding="async"></span><b>Match point</b><small>Mercedes-Benz, tournament</small></a>
+<a href="work/hino-truck-launch/index.html" data-c="event" class="x"><span class="p"><img src="ring/wall/hino.webp" alt="" loading="lazy" decoding="async"></span><b>Hino, The Power to Deliver</b><small>Truck launch</small></a>
+<a href="work/trophies-and-gifts/index.html" data-c="gift" class="x"><span class="p"><img src="ring/wall/train.webp" alt="" loading="lazy" decoding="async"></span><b>The train, in steel</b><small>Qatar Rail, memento</small></a>
+<a href="work/car-of-the-century-launch/index.html" data-c="event" class="x"><span class="p"><img src="ring/wall/century.webp" alt="" loading="lazy" decoding="async"></span><b>The Car of the Century</b><small>Car launch</small></a>
+<a href="more.html#gala" data-c="motion event" class="x"><span class="p"><video data-src="ring/wall/gala.mp4" data-poster="ring/wall/gala.webp" muted loop playsinline preload="none"></video></span><b>Gala with a runway</b><small>Gala room</small></a>
+<a href="work/barwa-stands/index.html" data-c="stand" class="x"><span class="p"><img src="ring/wall/barwa.webp" alt="" loading="lazy" decoding="async"></span><b>Barwa stands</b><small>Exhibition stand</small></a>
+<a href="more.html#chess" data-c="motion gift" class="x"><span class="p"><video data-src="ring/wall/chess.mp4" data-poster="ring/wall/chess.webp" muted loop playsinline preload="none"></video></span><b>Acrylic chess set</b><small>Product film</small></a>
+<a href="more.html#jetour-arcs" data-c="car" class="x"><span class="p"><img src="ring/wall/jetour-arcs.webp" alt="" loading="lazy" decoding="async"></span><b>Jetour arcs</b><small>Football season display</small></a>
+<a href="work/kahramaa-stage/index.html" data-c="event" class="L x"><span class="p"><img src="ring/wall/kahramaa.webp" alt="" loading="lazy" decoding="async"></span><b>Kahramaa event stage</b><small>Conference stage</small></a>
+<a href="#f-F18-winter-edit-the-board" data-c="motion" class="x"><span class="p"><video data-src="ring/wall/board.mp4" data-poster="ring/wall/board.webp" muted loop playsinline preload="none"></video></span><b>Winter Edit: The board</b><small>Kinetic-type ad</small></a>
+<a href="more.html#garage" data-c="stand" class="x"><span class="p"><img src="ring/wall/garage.webp" alt="" loading="lazy" decoding="async"></span><b>Top Innovation Garage</b><small>Exhibition stand</small></a>
+<a href="more.html#majlis" data-c="car event" class="x"><span class="p"><img src="ring/wall/majlis.webp" alt="" loading="lazy" decoding="async"></span><b>The majlis and the Maybach</b><small>Hospitality pavilion</small></a>
+<a href="more.html#night-drive" data-c="motion" class="x"><span class="p"><video data-src="ring/wall/night-drive.mp4" data-poster="ring/wall/night-drive.webp" muted loop playsinline preload="none"></video></span><b>Night drive</b><small>Car film study</small></a>
+<a href="work/ewaa-hotels-booth/index.html" data-c="stand" class="x"><span class="p"><img src="ring/wall/ewaa.webp" alt="" loading="lazy" decoding="async"></span><b>Ewaa Hotels booth</b><small>Exhibition stand</small></a>
+<a href="work/trophies-and-gifts/index.html" data-c="gift" class="x"><span class="p"><img src="ring/wall/calligraphy.webp" alt="" loading="lazy" decoding="async"></span><b>Calligraphy that stands up</b><small>Award</small></a>
+<a href="ring/told/fj/index.html" data-c="car" class="x"><span class="p"><img src="ring/wall/fj.webp" alt="" loading="lazy" decoding="async"></span><b>FJ Cruiser and Lexus</b><small>Mall display</small></a>
+<a href="work/tadmur-staff-night/index.html" data-c="event" class="x"><span class="p"><img src="ring/wall/tadmur.webp" alt="" loading="lazy" decoding="async"></span><b>Tadmur staff night</b><small>Garden evening</small></a>
+<a href="#f-F19-tally-big-ui" data-c="motion" class="x"><span class="p"><video data-src="ring/wall/big-ui.mp4" data-poster="ring/wall/big-ui.webp" muted loop playsinline preload="none"></video></span><b>Tally: Big UI</b><small>App launch film</small></a>
+<a href="more.html#g700" data-c="car" class="x"><span class="p"><img src="ring/wall/g700.webp" alt="" loading="lazy" decoding="async"></span><b>Nose down on the rocks</b><small>Jetour mall display</small></a>
+<a href="ring/told/gree/index.html" data-c="stand" class="x"><span class="p"><img src="ring/wall/gree.webp" alt="" loading="lazy" decoding="async"></span><b>Gree, Build Your Home</b><small>Exhibition stand</small></a>
+<a href="more.html#tadweer" data-c="motion gift" class="x"><span class="p"><video data-src="ring/wall/tadweer.mp4" data-poster="ring/wall/tadweer.webp" muted loop playsinline preload="none"></video></span><b>Tadweer Art 2024</b><small>Trophy concept film</small></a>
+<a href="more.html#suzuki" data-c="car" class="L x"><span class="p"><img src="ring/wall/suzuki.webp" alt="" loading="lazy" decoding="async"></span><b>One strip, two brands</b><small>Suzuki and Peugeot</small></a>
+<a href="ring/told/awards/index.html" data-c="event" class="x"><span class="p"><img src="ring/wall/awards.webp" alt="" loading="lazy" decoding="async"></span><b>Awards night</b><small>Awards night, outdoors</small></a>
+<a href="more.html#uniforms" data-c="stand" class="x"><span class="p"><img src="ring/wall/uniforms.webp" alt="" loading="lazy" decoding="async"></span><b>Workwear, in its own weather</b><small>Exhibition stand</small></a>
+<a href="more.html#toyota-lexus" data-c="motion event" class="x"><span class="p"><video data-src="ring/wall/toyota-lexus.mp4" data-poster="ring/wall/toyota-lexus.webp" muted loop playsinline preload="none"></video></span><b>Two brands, one stage</b><small>Toyota and Lexus</small></a>
+<a href="more.html#cla" data-c="car" class="x"><span class="p"><img src="ring/wall/cla.webp" alt="" loading="lazy" decoding="async"></span><b>Two frames for the CLA</b><small>Mercedes-Benz mall display</small></a>
+<a href="#f-F02-lumen-logo-sting" data-c="motion" class="x"><span class="p"><video data-src="ring/wall/lumen.mp4" data-poster="ring/wall/lumen.webp" muted loop playsinline preload="none"></video></span><b>Lumen</b><small>Logo sting</small></a>
+<a href="work/land-cruiser-booth/index.html" data-c="stand car" class="x"><span class="p"><img src="ring/wall/land-cruiser.webp" alt="" loading="lazy" decoding="async"></span><b>Land Cruiser booth</b><small>Motor show stand</small></a>
+<a href="more.html#qatar-steel" data-c="motion gift" class="x"><span class="p"><video data-src="ring/wall/qatar-steel.mp4" data-poster="ring/wall/qatar-steel.webp" muted loop playsinline preload="none"></video></span><b>Fifty years of Qatar Steel</b><small>Anniversary gifts</small></a>
+<a href="ring/told/rav4/index.html" data-c="car" class="x"><span class="p"><img src="ring/wall/rav4.webp" alt="" loading="lazy" decoding="async"></span><b>RAV4, three options</b><small>Mall display</small></a>
+<a href="more.html#gwm-field" data-c="car" class="x"><span class="p"><img src="ring/wall/gwm-field.webp" alt="" loading="lazy" decoding="async"></span><b>Six cars in a line</b><small>GWM and Haval, open air</small></a>
+<a href="work/mastercard-academy-hub/index.html" data-c="stand" class="x"><span class="p"><img src="ring/wall/mastercard.webp" alt="" loading="lazy" decoding="async"></span><b>Mastercard Academy Hub</b><small>Brand space</small></a>
+<a href="more.html#pergola" data-c="car event" class="x"><span class="p"><img src="ring/wall/pergola.webp" alt="" loading="lazy" decoding="async"></span><b>The same brief, in black steel</b><small>Mercedes-Benz pavilion</small></a>
+  </div><button type="button" class="btn q wmore">Show all 58</button>
+  <p class="wnote">Stands, stages and displays are shown as designed in 3D, not as photographs of something built.</p>
+<script>
+(() => {
+  const g = document.querySelector('.wg'), all = [...g.children], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a film starts when it is on screen and rests when it is not; its picture and file load only then
+  const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const v = e.target; if (v.dataset.poster) v.poster = v.dataset.poster; near.unobserve(v); } }), { rootMargin: '600px' });
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .55 });
+  g.querySelectorAll('video').forEach((v) => { near.observe(v); if (!calm) seen.observe(v); });
+  // no hole at the end of the wall: four columns if that fills it, else one tile grows to two by two, else a few go double width.
+  // Every small tile is 16:9 so lettering in a film is never cut; the upright film stays small.
+  const fill = () => {
+    all.forEach((a) => a.classList.remove('w', 'G')); g.style.removeProperty('--c');
+    const on = all.filter((a) => a.offsetParent), one = on.filter((a) => !a.classList.contains('L')), cells = one.length + (on.length - one.length) * 4;
+    let cols = getComputedStyle(g).gridTemplateColumns.split(' ').length, lack = (cols - cells % cols) % cols;
+    if (cols === 6 && lack % 3 && cells % 4 === 0) { cols = 4; lack = 0; g.style.setProperty('--c', 4); }
+    const free = one.filter((a) => !a.dataset.up);
+    if ((lack === 3 || (cols === 2 && lack)) && free.length) { free[Math.floor(free.length * .55)].classList.add('G'); lack = 0; }
+    const wide = free.filter((a) => !/gift|motion/.test(a.dataset.c)), step = Math.max(1, Math.floor(wide.length * .7 / Math.max(1, lack)));
+    for (let i = 0; i < lack && wide.length > lack; i++) wide[1 + i * step].classList.add('w');
+  };
+  const show = (f) => { g.classList.toggle('short', f === 'all' && !g.dataset.open); all.forEach((a) => { a.hidden = f !== 'all' && !a.dataset.c.split(' ').includes(f); }); fill(); };
+  const go = (fn) => { if (!document.startViewTransition || calm || innerWidth < 760) return fn();
+    const vis = () => all.filter((a) => { const r = a.getBoundingClientRect(); return a.offsetParent && r.bottom > 0 && r.top < innerHeight; }), name = (l) => l.forEach((a) => { a.style.viewTransitionName = 'w' + all.indexOf(a); });
+    name(vis()); const t = document.startViewTransition(() => { fn(); name(vis()); }); t.finished.finally(() => all.forEach((a) => { a.style.viewTransitionName = ''; })); };
+  const chips = [...document.querySelectorAll('.chips button')];
+  chips.forEach((b) => b.addEventListener('click', () => { chips.forEach((c) => c.setAttribute('aria-pressed', c === b)); go(() => show(b.dataset.f)); }));
+  document.querySelector('.wmore').addEventListener('click', () => { g.dataset.open = 1; show('all'); });
+  let cw = innerWidth; addEventListener('resize', () => { if (innerWidth !== cw) { cw = innerWidth; fill(); } }); fill();
+})();
+</script>
+</section>
+
+
 <section class="sec" id="films">
   <div class="eye mono"><i></i>Motion graphics</div>
   <h2 class="big">Films for brands, apps and feeds.</h2>
@@ -326,6 +462,7 @@ a{color:inherit;text-decoration:none}
 <script>
 /* the films and posts: they play silently while on screen; a tap plays one with sound */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (innerWidth <= 760) for (const v of document.querySelectorAll('video[data-tall]')) { v.poster = v.dataset.tall + '.jpg'; v.src = v.dataset.tall + '.mp4'; }
 for (const f of document.querySelectorAll('[data-film]')) { const v = f.querySelector('video');
   new IntersectionObserver(([e]) => { if (f.classList.contains('on')) return; if (e.isIntersecting && !still) { v.muted = true; v.play().catch(() => {}); } else v.pause(); }, { threshold: .5 }).observe(f);
   f.querySelector('.play').addEventListener('click', () => { for (const o of document.querySelectorAll('[data-film].on video')) if (o !== v) o.pause();
@@ -350,7 +487,8 @@ function plain() {                                     // no 3D on this device: 
 let THREE;
 try { THREE = await import('three'); const t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) throw 0; } catch (e) { plain(); throw new Error('no 3D: plain grid shown'); }
 document.querySelector('[data-turn]').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: innerHeight * 0.95, behavior: still ? 'auto' : 'smooth' }); });
-const STEP = (Math.PI * 2) / N, R = 9, ARC = STEP * 0.9, PH = 3.5, PAR = (R * ARC) / PH;
+const STEP = (Math.PI * 2) / N, R = 9 * N / 8, FAR = R - 9,   // more screens make a wider ring, so each one keeps its size and shape; the camera steps back by the same amount
+   ARC = STEP * 0.9, PH = 3.5, PAR = (R * ARC) / PH;
 const canvas = document.getElementById('gl');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { plain(); throw e; }
@@ -370,7 +508,7 @@ S.forEach((p, i) => {
     v.addEventListener('playing', () => { const t = cover(new THREE.VideoTexture(v), 16 / 9); mat.map = mir.map = t; mat.needsUpdate = mir.needsUpdate = true; }, { once: true }); vids.push(v); }
 });
 const forced = parseFloat(new URLSearchParams(location.search).get('u'));   // for still pictures: ?u=3 holds the third screen in front
-track.innerHTML = '<section></section>'.repeat(N + 1);
+/* the track's sections are in the page already, so the films below never cover the ring while the 3D is loading */
 const secs = [...track.children];
 let W = 1, H = 1, tops = [], end = 0, u = Number.isFinite(forced) ? forced : 0, px = 0, py = 0, mx = 0, my = 0, shown = -2, past = false;
 function size() { W = innerWidth; H = innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, isPhone() ? 1.75 : 2)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = isPhone() ? 46 : 36; camera.updateProjectionMatrix(); tops = secs.map((s) => s.offsetTop); end = track.offsetTop + track.offsetHeight; }
@@ -386,10 +524,10 @@ function frame() {
   if (past) { requestAnimationFrame(frame); return; }
   u += ((Number.isFinite(forced) ? forced : target()) - u) * Math.min(1, dt * 4 || 1); mx += (px - mx) * Math.min(1, dt * 3); my += (py - my) * Math.min(1, dt * 3);
   const e = sm(0, 1, u), k = Math.max(0, u - 1), ki = Math.floor(k), front = ki + sm(0.18, 0.82, k - ki);   // each screen rests in front, then the ring turns on
-  ring.rotation.y = (Math.sin(time * 0.22) * 0.55 + 0.5) * (1 - e) + front * STEP;
+  ring.rotation.y = Math.sin(time * 0.22) * 0.24 * (1 - e) + front * STEP;
   ring.position.y = Math.sin(time * 0.5) * 0.05;
   const z0 = ph ? 38 : 25, z1 = ph ? 25.5 : 19, y0 = ph ? 7 : 4.6, y1 = ph ? 0.8 : 0.5;
-  const cz = z0 + (z1 - z0) * e; scene.fog.near = cz - R + 2.5; scene.fog.far = cz + R + 5;
+  const cz = z0 + (z1 - z0) * e + FAR; scene.fog.near = cz - R + 2.5; scene.fog.far = cz + R + 5;
   camera.position.set(mx * 1.6, y0 + (y1 - y0) * e - my * 0.8, cz); camera.lookAt(0, ph ? -1.4 + 1.2 * e : -0.6 + 0.3 * e, 0);
   const sx = ph ? 0 : 0.22 - 0.02 * e, sy = ph ? -0.14 + 0.02 * e : 0; camera.setViewOffset(W, H, -sx * W, sy * H, W, H);
   S.forEach((p, i) => { const d = Math.abs((((ring.rotation.y - i * STEP) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI) / STEP; const b = 0.3 + 0.7 * Math.max(0, 1 - d * (0.55 + 0.25 * e)); p.mat.color.setScalar(b); p.mir.color.setScalar(b); });
