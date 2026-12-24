@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<title>Forty metres, three makers · Althaf Seneen</title>
+<meta name="description" content="One strip of lawn, ten vehicles, three makers that must not be mistaken for each other. Each one gets its own ground, its own wall and its own line of colo">
+<!-- Written by tools/build_w26.py. One project, told straight down the page. -->
+<style>
+@font-face{font-family:Geist;src:url(../../fonts/Geist-Variable.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../../fonts/GeistMono-Variable.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--vw:1vw;--pad:clamp(18px,calc(4.4*var(--vw)),72px);--gap:clamp(12px,calc(1.6*var(--vw)),26px);--ez:cubic-bezier(.2,.7,.2,1)}
+.dark{--bg:#0b0b0a;--fg:#ECE7DC;--mut:#bdb6a8;--dim:#98917f;--line:rgba(236,231,220,.17);--box:#141413}
+.paper{--bg:#f3f0e8;--fg:#161615;--mut:#47443e;--dim:#6d695f;--line:rgba(22,22,21,.17);--box:#e6e2d7}
+html{-webkit-text-size-adjust:100%;background:#0b0b0a}
+body{font:400 17px/1.55 Geist,system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.mono{font:500 12px/1.45 "Geist Mono",ui-monospace,monospace;letter-spacing:.03em}
+h1,h2,h3{font-weight:720;letter-spacing:-.042em;text-wrap:balance}
+h2{font-size:clamp(28px,calc(4*var(--vw)),62px);line-height:1.02}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.bar{display:flex;justify-content:space-between;gap:20px;padding:0 var(--pad);height:56px;align-items:center;font-size:15px;font-weight:520;letter-spacing:-.01em}
+.bar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+/* the opening: the picture first, edge to edge */
+.bleed{width:100%}
+.bleed picture,.bleed .player{display:block;background:var(--box)}
+.bleed img{width:100%;aspect-ratio:16/9;max-height:min(86svh,1100px);object-fit:cover}
+.bleed.tall img{aspect-ratio:4/3}
+.first img,.first video{max-height:min(66svh,1000px)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,calc(4*var(--vw)),72px);align-items:end;padding:clamp(24px,calc(3.4*var(--vw)),56px) var(--pad) clamp(36px,calc(6*var(--vw)),100px)}
+.k{color:var(--dim);margin-bottom:14px;font-size:13px}
+h1{font-size:clamp(40px,calc(7.2*var(--vw)),124px);line-height:.93;letter-spacing:-.055em}
+.lede{font-size:clamp(17px,calc(1.5*var(--vw)),23px);line-height:1.45;color:var(--mut);max-width:46ch}
+main{display:block}
+figcaption{padding:12px 0 0;color:var(--mut);font-size:15px;line-height:1.45;max-width:64ch}
+.bleed figcaption{padding:12px var(--pad) 0}
+.chap,.words,.plan,.facts,.duo,.trio,.opts,.wide,.courts,.fsec{margin-left:var(--pad);margin-right:var(--pad)}
+main>*+*{margin-top:clamp(18px,calc(2.4*var(--vw)),40px)}
+.chap{padding-top:clamp(56px,calc(9*var(--vw)),150px);padding-bottom:clamp(6px,calc(1*var(--vw)),18px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:10px clamp(18px,calc(4*var(--vw)),72px);align-items:end}
+.chap:first-child{padding-top:clamp(20px,calc(3*var(--vw)),50px)}
+.chap p{color:var(--mut);max-width:48ch}.k2{color:var(--acc);grid-column:1/-1;font-size:13px}
+.chap h2:last-child{grid-column:1/-1}
+.words{padding:clamp(56px,calc(9*var(--vw)),150px) 0 clamp(30px,calc(5*var(--vw)),80px)}
+.words p{font-size:clamp(25px,calc(3.5*var(--vw)),56px);line-height:1.12;letter-spacing:-.035em;font-weight:560;max-width:24ch;text-wrap:balance}
+.wide img,.duo img,.trio img{width:100%;border-radius:4px}
+figure a.z{display:block;cursor:zoom-in}
+.duo{display:grid;grid-template-columns:minmax(0,var(--a)) minmax(0,var(--b));gap:var(--gap);align-items:end}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}.trio.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.trio.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* one picture, several settings */
+.stage{position:relative;aspect-ratio:var(--r);max-height:84svh;width:100%;overflow:hidden;border-radius:4px;background:var(--box)}
+.stage img{width:100%;height:100%;object-fit:cover}
+.js .stage picture{position:absolute;inset:0;opacity:0;transition:opacity .55s linear}
+.js .stage picture.on{opacity:1}
+.osay{margin-top:20px}.osay h3{font-size:clamp(24px,calc(2.6*var(--vw)),40px);line-height:1.05}.osay p{color:var(--mut);max-width:56ch;margin-top:8px}.osay small{display:block;color:var(--dim);font-size:14.5px;margin-top:8px}
+.osay .pl img{margin-top:18px;border-radius:4px;width:100%}
+.js .osay{display:grid}.js .osay>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s}.js .osay>div.on{opacity:1;visibility:visible}
+.obar{display:none}.js .obar{display:grid;gap:0 var(--gap);grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:22px}
+.obar button{position:relative;background:none;border:0;border-top:2px solid var(--line);padding:12px 0 14px;text-align:left;min-height:48px;font-size:16px;font-weight:560;letter-spacing:-.015em;color:var(--dim);transition:color .25s}
+.obar b{display:block;font-weight:500;margin-bottom:2px}
+.obar button:hover,.obar button[aria-pressed=true]{color:var(--fg)}
+.obar button::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.obar button[aria-pressed=true]::before{transform:scaleX(1)}
+.obar.run button[aria-pressed=true]::before{animation:run var(--hold) linear both}@keyframes run{from{transform:scaleX(0)}}
+/* two pictures in one frame */
+.two2{position:relative;overflow:hidden;border-radius:4px;background:var(--box)}
+.two2 img{width:100%}.two2.fix{aspect-ratio:var(--r)}.two2.fix img{height:100%;object-fit:cover}.two2.fix picture{display:block;height:100%}
+.js .two2 .top{position:absolute;inset:0;opacity:0;transition:opacity .9s linear}.js .two2 .top img{height:100%;object-fit:cover}
+.js .swap.b .top{opacity:1}.js .swap[data-mode=scroll] .top,.js .swap[data-mode=cut] .top{transition:none}
+.js .swap.held .top{transition:opacity .9s linear}
+.tg{display:none}.js .tg{display:block;position:absolute;left:14px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(11,11,10,.82);color:#ECE7DC;font-size:15px;font-weight:540;letter-spacing:-.01em}
+.js .tg:hover{background:#ECE7DC;color:#0b0b0a}
+.courts{display:grid;gap:clamp(26px,calc(3*var(--vw)),52px)}.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.court figcaption{display:grid;gap:3px;padding-top:14px}.court b{font-weight:680;font-size:20px;letter-spacing:-.025em;color:var(--fg)}.court small{color:var(--dim);font-size:14.5px}
+.court.big figcaption{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(18px,calc(4*var(--vw)),72px);max-width:none}.court.big b{font-size:clamp(26px,calc(3*var(--vw)),46px);line-height:1.02;letter-spacing:-.04em;grid-row:span 2}.court.big span{max-width:52ch}
+.c3 .tg{min-height:44px;padding:0 15px;font-size:14px;left:10px;bottom:10px}
+/* plan and sizes */
+.plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,calc(4*var(--vw)),72px);align-items:end;padding:clamp(40px,calc(6*var(--vw)),100px) 0}
+.plan.dk{margin-left:0;margin-right:0;padding-left:var(--pad);padding-right:var(--pad);background:#000;color:#ECE7DC;--fg:#ECE7DC;--mut:#bdb6a8;--line:rgba(236,231,220,.17)}
+.plan h2{margin-bottom:22px}.plan img{width:100%;border-radius:4px}
+dl{display:grid}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}dt{color:var(--dim)}dd{margin:0}
+.facts{padding:clamp(30px,calc(5*var(--vw)),80px) 0}.facts h2{margin-bottom:22px}.facts dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,calc(4*var(--vw)),72px)}
+/* films */
+.player{position:relative;background:#000}.player video{width:100%;aspect-ratio:var(--r);object-fit:contain;cursor:pointer}
+.bleed .player video{max-height:min(88svh,1200px)}.first .player video{max-height:min(66svh,1000px);object-fit:cover}
+.wide .player{border-radius:4px;overflow:hidden}
+.film.tallf .player{max-width:min(420px,100%);margin:0 auto}
+.vb{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:26px 14px 8px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;opacity:0;transition:opacity .25s}
+.player:hover .vb,.player:focus-within .vb,.player.still .vb,.player.touch .vb{opacity:1}
+.vb button{background:none;border:0;min-height:44px;padding:0 8px;font-size:14.5px;font-weight:540;color:#fff;white-space:nowrap}
+.vt{flex:1;height:44px;display:flex;align-items:center;cursor:pointer;position:relative}.vt::before{content:"";position:absolute;left:0;right:0;height:3px;border-radius:3px;background:rgba(255,255,255,.32)}.vt i{position:relative;height:3px;border-radius:3px;background:var(--acc);width:0}
+.fsec{padding-top:clamp(48px,calc(7*var(--vw)),120px)}.fsec .film{margin:0}.ft{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(18px,calc(4*var(--vw)),72px);align-items:end;margin-bottom:22px}.ft p{color:var(--mut);max-width:50ch}
+/* the way on */
+.next{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px clamp(18px,calc(4*var(--vw)),72px);align-items:end;text-decoration:none;margin-top:clamp(70px,calc(11*var(--vw)),180px);padding:clamp(24px,calc(3*var(--vw)),48px) var(--pad);border-top:1px solid var(--line)}
+.next .mono{grid-column:1;align-self:start;color:var(--dim);font-size:13px}.next b{grid-column:1;font-size:clamp(30px,calc(4.6*var(--vw)),76px);line-height:.98;letter-spacing:-.05em;font-weight:720;text-wrap:balance}.next picture{grid-column:2;grid-row:1/span 2;overflow:hidden;border-radius:4px}.next img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .8s var(--ez)}.next:hover img{transform:scale(1.03)}.next:hover b{color:var(--acc)}
+.foot{padding:24px var(--pad) 40px;color:var(--dim);font-size:14px;max-width:110ch}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(6,6,5,.96);display:none;align-items:center;justify-content:center;padding:clamp(8px,calc(2*var(--vw)),30px)}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain}.lb button{position:absolute;right:14px;top:14px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#ECE7DC;color:#0b0b0a;font-size:15px;font-weight:560}
+/* pictures come up as you reach them */
+@media (prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ez),transform 1s var(--ez)}.js .rv.in{opacity:1;transform:none}}
+@media (max-width:899px),(min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10){.head,.chap,.ft,.plan,.next,.court.big figcaption{grid-template-columns:minmax(0,1fr)}.head{gap:16px}.next picture{grid-column:1;grid-row:auto;margin-top:12px}.facts dl{grid-template-columns:minmax(0,1fr)}.c3{grid-template-columns:minmax(0,1fr);gap:38px}.trio.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.court.big b{grid-row:auto}}
+@media (max-width:700px),(min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10){.duo,.trio,.trio.n4,.trio.n2{grid-template-columns:minmax(0,1fr);gap:24px}.first img{aspect-ratio:4/5;max-height:62svh}.bleed.rv img{aspect-ratio:4/3}.stage{aspect-ratio:4/3}.js .obar{grid-template-columns:repeat(2,minmax(0,1fr))}.plan figure{margin:0 calc(var(--pad)*-1)}.plan figcaption{padding-left:var(--pad);padding-right:var(--pad)}.plan img{border-radius:0}.vb{padding:20px 8px 2px}.vf{padding:0 4px!important}h1{font-size:clamp(40px,calc(13.4*var(--vw)),64px)}}
+@media (min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10){:root{--vw:calc(1vw/2.35)}body{zoom:2.35}.lb{zoom:.43}}
+</style>
+</head>
+<body class="dark" style="--acc:#E5452B">
+<script>document.documentElement.classList.add('js')</script>
+<nav class="bar"><a href="../../../index.html#work">&larr; All work</a><span>Althaf Seneen</span></nav>
+<header class="cover"><figure class="bleed first"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/01-1-s.webp"><img src="../../media/w26/hyptec/01-1.webp" width="2000" height="1125" alt="Forty metres, three makers" fetchpriority="high" style="object-position:50% 60%"></picture></figure>
+<div class="head"><div><div class="mono k">Hyptec, BAIC and GAC Commercial · Outdoor motor show · Ten vehicles on 40 × 6 m</div><h1>Forty metres, three makers</h1></div><p class="lede">One strip of lawn, ten vehicles, three makers that must not be mistaken for each other. Each one gets its own ground, its own wall and its own line of colour.</p></div></header>
+<main>
+<figure class="wide rv"><a class="z" href="../../media/w26/hyptec/19-1.webp"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/19-1-s.webp"><img src="../../media/w26/hyptec/19-1.webp" width="2000" height="1328" alt="Hyptec takes ten metres, BAIC twenty, GAC ten. A majlis stands between them." loading="lazy" decoding="async"></picture></a><figcaption>Hyptec takes ten metres, BAIC twenty, GAC ten. A majlis stands between them.</figcaption></figure>
+<figure class="wide rv"><a class="z" href="../../media/w26/hyptec/06-1.webp"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/06-1-s.webp"><img src="../../media/w26/hyptec/06-1.webp" width="2000" height="429" alt="The plan of the whole strip." loading="lazy" decoding="async"></picture></a><figcaption>The plan of the whole strip.</figcaption></figure>
+<section class="chap"><h2>Orange, red, blue</h2><p>The walls are black, so one thin line of light is enough to change the brand.</p></section>
+<figure class="wide rv"><a class="z" href="../../media/w26/hyptec/11-1.webp"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/11-1-s.webp"><img src="../../media/w26/hyptec/11-1.webp" width="2000" height="1328" alt="Hyptec: two cars turned towards each other, and a white sofa between them." loading="lazy" decoding="async"></picture></a><figcaption>Hyptec: two cars turned towards each other, and a white sofa between them.</figcaption></figure>
+<section class="duo" style="--a:6fr;--b:6fr"><figure class="rv"><a class="z" href="../../media/w26/hyptec/02-2.webp"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/02-2-s.webp"><img src="../../media/w26/hyptec/02-2.webp" width="2000" height="1328" alt="The full line from the path." loading="lazy" decoding="async"></picture></a><figcaption>The full line from the path.</figcaption></figure><figure class="rv"><a class="z" href="../../media/w26/hyptec/17-1.webp"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/17-1-s.webp"><img src="../../media/w26/hyptec/17-1.webp" width="2000" height="1328" alt="The same place, with a screen in the wall." loading="lazy" decoding="async"></picture></a><figcaption>The same place, with a screen in the wall.</figcaption></figure></section>
+<figure class="wide rv"><a class="z" href="../../media/w26/hyptec/23-2.webp"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/23-2-s.webp"><img src="../../media/w26/hyptec/23-2.webp" width="2000" height="1328" alt="GAC: the pickups climb limestone." loading="lazy" decoding="async"></picture></a><figcaption>GAC: the pickups climb limestone.</figcaption></figure>
+<figure class="wide rv"><a class="z" href="../../media/w26/hyptec/14-1.webp"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/14-1-s.webp"><img src="../../media/w26/hyptec/14-1.webp" width="2000" height="1328" alt="A plainer version of the same corner, with a ramp." loading="lazy" decoding="async"></picture></a><figcaption>A plainer version of the same corner, with a ramp.</figcaption></figure>
+<figure class="bleed rv"><picture><source media="(max-width:700px)" srcset="../../media/w26/hyptec/28-1-s.webp"><img src="../../media/w26/hyptec/28-1.webp" width="2000" height="1125" alt="" loading="lazy" decoding="async"></picture></figure>
+</main>
+<a class="next" href="../gac-films/index.html"><span class="mono">Next</span><b>Three moods for one car maker</b><picture><img src="../../media/w26/choose-the-wild/film.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></a>
+<footer class="foot">Concept visuals made from the 3D model. Not photographs of a built event.</footer>
+<div class="lb" id="lb" role="dialog" aria-label="Picture, large"><img alt=""><button type="button">Close</button></div>
+<script>
+(() => {
+  const $ = (s, r = document) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // pictures come up once
+  const up = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); up.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $('.rv').forEach((n) => up.observe(n));
+  // films: load when near, play on screen, rest outside it
+  const near = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { const v = x.target; if (!v.src) v.src = v.dataset.src; near.unobserve(v); } }), { rootMargin: '700px 0px' });
+  const seen = new IntersectionObserver((es) => es.forEach((x) => { const v = x.target; if (x.isIntersecting && !v.dataset.rest) v.play().catch(() => v.parentNode.classList.add('still')); else v.pause(); }), { threshold: .35 });
+  $('.player').forEach((p) => {
+    const v = p.querySelector('video'), b = p.querySelector('.vp'), t = p.querySelector('.vt'), bar = t.firstElementChild, s = p.querySelector('.vs'), f = p.querySelector('.vf');
+    near.observe(v); if (calm) { v.dataset.rest = 1; p.classList.add('still'); b.textContent = 'Play'; } else seen.observe(v);
+    const flip = () => { if (!v.src) v.src = v.dataset.src; if (v.paused) { delete v.dataset.rest; v.play(); } else { v.dataset.rest = 1; v.pause(); } };
+    b.onclick = flip; v.onclick = () => { if (matchMedia('(hover:none)').matches && !p.classList.contains('touch')) { p.classList.add('touch'); setTimeout(() => p.classList.remove('touch'), 3500); } else flip(); };
+    v.addEventListener('play', () => { b.textContent = 'Pause'; p.classList.remove('still'); }); v.addEventListener('pause', () => { b.textContent = 'Play'; if (v.dataset.rest) p.classList.add('still'); });
+    v.addEventListener('timeupdate', () => { const q = v.currentTime / (v.duration || 1) * 100; bar.style.width = q + '%'; t.setAttribute('aria-valuenow', Math.round(q)); });
+    const go = (q) => { if (v.duration) v.currentTime = Math.max(0, Math.min(.999, q)) * v.duration; };
+    t.onpointerdown = (ev) => { t.setPointerCapture(ev.pointerId); const m = (z) => { const r = t.getBoundingClientRect(); go((z.clientX - r.left) / r.width); }; m(ev); t.onpointermove = m; t.onpointerup = t.onpointercancel = () => { t.onpointermove = null; }; };
+    t.onkeydown = (ev) => { const d = { ArrowRight: 3, ArrowLeft: -3 }[ev.key]; if (d) { ev.preventDefault(); v.currentTime += d; } };
+    if (s) s.onclick = () => { v.muted = !v.muted; s.textContent = v.muted ? 'Sound off' : 'Sound on'; s.setAttribute('aria-pressed', !v.muted); };
+    f.onclick = () => { (p.requestFullscreen ? p.requestFullscreen() : v.webkitEnterFullscreen ? v.webkitEnterFullscreen() : 0); };
+  });
+  // one picture, several settings: it goes on by itself until somebody chooses
+  $('.opts').forEach((o) => {
+    const P = $('.stage picture', o), S = $('.osay>div', o), B = $('.obar button', o), bar = o.querySelector('.obar'), hold = +o.dataset.hold * 1000; let k = 0, own = calm, vis = false, clock;
+    bar.style.setProperty('--hold', hold + 'ms');
+    const show = (n) => { k = n; [P, S].forEach((l) => l.forEach((x, i) => x.classList.toggle('on', i === n))); B.forEach((x, i) => x.setAttribute('aria-pressed', i === n)); const im = P[(n + 1) % P.length].querySelector('img'); im.loading = 'eager'; };
+    const tick = () => { clearTimeout(clock); bar.classList.toggle('run', !own && vis); if (!own && vis) clock = setTimeout(() => { const n = (k + 1) % P.length, im = P[n].querySelector('img'); if (im.complete) show(n); tick(); }, hold); };
+    B.forEach((b, i) => b.onclick = () => { own = true; show(i); tick(); });
+    new IntersectionObserver((es) => es.forEach((x) => { vis = x.isIntersecting; if (vis) show(k); tick(); }), { threshold: .45 }).observe(o.querySelector('.stage'));
+  });
+  // two pictures in one frame
+  const scrolls = [];
+  $('.swap').forEach((w) => {
+    const b = w.querySelector('.tg'), top = w.querySelector('.top'), mode = w.dataset.mode; let own = false, clock;
+    const set = (on) => { w.classList.toggle('b', on); b.textContent = on ? b.dataset.a : b.dataset.b; };
+    b.onclick = () => { const on = mode === 'scroll' && !own ? +(top.style.opacity || 0) > .5 : w.classList.contains('b'); own = true; clearInterval(clock); w.classList.add('held'); top.style.opacity = ''; set(!on); };
+    if (calm) return;
+    if (mode === 'arrive') { set(true); const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { io.disconnect(); setTimeout(() => { if (!own) set(false); }, 650); } }), { threshold: .55 }); io.observe(w); }
+    if (mode === 'scroll') scrolls.push(() => { if (own) return; const r = w.getBoundingClientRect(), q = (innerHeight * .56 - r.top - r.height / 2) / Math.max(r.height * .42, innerHeight * .22), o = Math.max(0, Math.min(1, q)); top.style.opacity = o.toFixed(3); const t = o > .5 ? b.dataset.a : b.dataset.b; if (b.textContent !== t) b.textContent = t; });
+    if (mode === 'cut') { const io = new IntersectionObserver((es) => es.forEach((x) => { clearInterval(clock); if (x.isIntersecting && !own) clock = setInterval(() => set(!w.classList.contains('b')), 1500); }), { threshold: .5 }); io.observe(w); }
+  });
+  if (scrolls.length) { let due = 0; const run = () => { due = 0; scrolls.forEach((f) => f()); }; const ask = () => { if (!due) due = requestAnimationFrame(run); }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); run(); }
+  // a picture, large
+  const lb = document.getElementById('lb'), big = lb.querySelector('img'); let back;
+  document.addEventListener('click', (ev) => { const a = ev.target.closest('a.z'); if (!a) return; ev.preventDefault(); back = a; big.src = a.href; big.alt = a.querySelector('img').alt; lb.classList.add('on'); lb.querySelector('button').focus(); });
+  const shut = () => { lb.classList.remove('on'); big.removeAttribute('src'); if (back) back.focus({ preventScroll: true }); };
+  lb.addEventListener('click', shut); addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && lb.classList.contains('on')) shut(); });
+})();
+</script>
+</body>
+</html>
