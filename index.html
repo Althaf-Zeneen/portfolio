@@ -13,7 +13,7 @@
 <style>
 @font-face{font-family:Geist;src:url(ring/fonts/Geist-Variable.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(ring/fonts/GeistMono-Variable.woff2);font-weight:100 900;font-display:swap}
-:root{--ink:#050505;--fg:#ECE7DC;--mut:rgba(236,231,220,.68);--dim:rgba(236,231,220,.48);--line:rgba(236,231,220,.18);--red:#F0421C;--m:clamp(20px,4vw,64px)}
+:root{--ink:#050505;--fg:#ECE7DC;--mut:rgba(236,231,220,.68);--dim:rgba(236,231,220,.48);--line:rgba(236,231,220,.18);--red:#F0421C;--m:clamp(20px,4vw,64px);--vw:1vw}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink);scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -161,10 +161,8 @@ a{color:inherit;text-decoration:none}
 .nogl .fall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 var(--m) 70px;position:relative;z-index:4}
 .nogl .fall img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;display:block}
 @media (max-width:1100px){.kinds{grid-template-columns:repeat(2,1fr)}.evs{grid-template-columns:repeat(2,1fr)}.feed{grid-template-columns:repeat(2,minmax(0,360px))}.bar nav .opt{display:none}}
-@media (max-width:760px){
-.cl{margin-top:36px}.cl p{font-size:17px}
-  body{font-size:16px}
-  .bar{padding:14px 18px}.bar .me span{font-size:9.5px}.bar nav{gap:14px}.bar nav .avail{display:none}
+/* the ring: words above, screens below, in every upright window (phone, tablet, and a phone in "desktop site" mode, which says it is 980 px wide) */
+@media (max-width:760px),(orientation:portrait){
   .scrim{background:linear-gradient(180deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.75) 40%,rgba(5,5,5,0) 58%,rgba(5,5,5,0) 82%,rgba(5,5,5,.6) 100%)}
   .card,.card[data-g="hero"]{left:18px;right:18px;width:auto;top:74px;bottom:auto;display:block}
   .card h1{font-size:clamp(36px,10.4vw,48px)}
@@ -176,13 +174,27 @@ a{color:inherit;text-decoration:none}
   .card .row .btn.q,.card p.lab{display:none}
   .tag{left:18px;right:18px;bottom:16px;text-align:left;max-width:none;font-size:10px}
   .count,.hint{display:none}
+  .nogl .fall{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:761px) and (orientation:portrait){.card,.card[data-g="hero"]{zoom:1.45;left:calc(var(--m)/1.45);right:calc(var(--m)/1.45)}.tag{zoom:1.2;left:calc(var(--m)/1.2)}.card .row .btn.q{display:inline-flex}}
+/* the page: a phone, also in "desktop site" mode */
+@media (max-width:760px),(min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10){
+.cl{margin-top:36px}.cl p{font-size:17px}
+  body{font-size:16px}
+  .bar{padding:14px 18px}.bar .me span{font-size:9.5px}.bar nav{gap:14px}.bar nav .avail{display:none}
   .kinds,.films,.evs,.cv{grid-template-columns:1fr}
   .feed{grid-template-columns:minmax(0,360px)}
   .mg{grid-template-columns:1fr auto;gap:10px 16px;padding:18px 0}.mg>span.mono{display:none}.mg b{font-size:28px}.tri{grid-column:1/-1}
   .films{gap:48px}
   .lt{grid-template-columns:1fr;gap:0}.lt .btn{justify-self:start}.film.lead video{aspect-ratio:9/16}
-  .nogl .fall{grid-template-columns:repeat(2,1fr)}
 }
+/* "desktop site" mode shows 980 px on a hand-wide screen: everything is drawn 2.35 times larger, so it reads as on a normal phone. Inside a zoomed part 1vw counts 2.35 times too, hence --vw */
+@media (min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10){
+  :root{--m:20px;--vw:calc(1vw/2.35)}
+  .bar,.card,.card[data-g="hero"],.tag,.after{zoom:2.35}.card,.card[data-g="hero"],.tag{left:18px;right:18px}.card .row .btn.q{display:none}
+  .card h1{font-size:42px}.sec{padding:70px var(--m)}.sec h2.big{font-size:38px}.end h2{font-size:40px}
+}
+@media (min-width:900px) and (max-width:1079px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:7/10){.card,.card[data-g="hero"]{zoom:1.75;left:24px;right:24px}}   /* a short phone in that mode: the words stay above the screens */
 </style>
 <script type="importmap">{"imports":{"three":"./ring/vendor3d/build/three.module.js"}}</script>
 </head>
@@ -253,7 +265,7 @@ a{color:inherit;text-decoration:none}
 .chips button{min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);font:500 14.5px/1 Geist,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .25s,color .25s}
 .chips button i{font:500 11px "Geist Mono",monospace;font-style:normal;opacity:.7;margin-left:4px}
 .chips button:hover{color:var(--fg)}.chips button[aria-pressed=true]{background:var(--fg);color:#111110;border-color:var(--fg)}
-.wg{--c:6;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:calc((100vw - 2*var(--m) - (var(--c) - 1)*10px)/var(--c)*.5625 + 50px);grid-auto-flow:dense;gap:10px}
+.wg{--c:6;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:calc((100*var(--vw) - 2*var(--m) - (var(--c) - 1)*10px)/var(--c)*.5625 + 50px);grid-auto-flow:dense;gap:10px}
 .wg a{display:flex;flex-direction:column;min-width:0}
 .wg a.L,.wg a.G{grid-column:span 2;grid-row:span 2}.wg a.w{grid-column:span 2}.wg a[hidden]{display:none}
 .wg .p{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:4px;background:#121211}
@@ -264,7 +276,7 @@ a{color:inherit;text-decoration:none}
 .wg small{color:var(--dim);font-size:12px;line-height:16px;height:21px}
 .wmore{display:none}.wnote{color:var(--dim);font-size:14px;margin-top:24px;max-width:70ch}
 @media (max-width:1100px){.wg{--c:4}}
-@media (max-width:760px){
+@media (max-width:760px),(min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10){
 .wtop{grid-template-columns:1fr}.chips{gap:7px;margin:24px 0 20px}.chips button{padding:0 14px;font-size:14px}
 .wg{--c:2}
 .wg.short a.x{display:none}.wg.short+.wmore{display:flex;width:100%;justify-content:center;margin-top:22px;cursor:pointer}
@@ -358,7 +370,7 @@ a{color:inherit;text-decoration:none}
     for (let i = 0; i < lack && wide.length > lack; i++) wide[1 + i * step].classList.add('w');
   };
   const show = (f) => { g.classList.toggle('short', f === 'all' && !g.dataset.open); all.forEach((a) => { a.hidden = f !== 'all' && !a.dataset.c.split(' ').includes(f); }); fill(); };
-  const go = (fn) => { if (!document.startViewTransition || calm || innerWidth < 760) return fn();
+  const go = (fn) => { if (!document.startViewTransition || calm || matchMedia('(max-width:760px),(min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10)').matches) return fn();
     const vis = () => all.filter((a) => { const r = a.getBoundingClientRect(); return a.offsetParent && r.bottom > 0 && r.top < innerHeight; }), name = (l) => l.forEach((a) => { a.style.viewTransitionName = 'w' + all.indexOf(a); });
     name(vis()); const t = document.startViewTransition(() => { fn(); name(vis()); }); t.finished.finally(() => all.forEach((a) => { a.style.viewTransitionName = ''; })); };
   const chips = [...document.querySelectorAll('.chips button')];
@@ -486,7 +498,7 @@ a{color:inherit;text-decoration:none}
 <script>
 /* the films and posts: they play silently while on screen; a tap plays one with sound */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (innerWidth <= 760) for (const v of document.querySelectorAll('video[data-tall]')) { v.poster = v.dataset.tall + '.jpg'; v.src = v.dataset.tall + '.mp4'; }
+if (matchMedia('(max-width:760px),(min-width:900px) and (max-width:1079px) and (max-aspect-ratio:7/10)').matches) for (const v of document.querySelectorAll('video[data-tall]')) { v.poster = v.dataset.tall + '.jpg'; v.src = v.dataset.tall + '.mp4'; }
 for (const f of document.querySelectorAll('[data-film]')) { const v = f.querySelector('video');
   new IntersectionObserver(([e]) => { if (f.classList.contains('on')) return; if (e.isIntersecting && !still) { v.muted = true; v.play().catch(() => {}); } else v.pause(); }, { threshold: .5 }).observe(f);
   f.querySelector('.play').addEventListener('click', () => { for (const o of document.querySelectorAll('[data-film].on video')) if (o !== v) o.pause();
@@ -503,7 +515,7 @@ const h1 = document.getElementById('line'); h1.innerHTML = h1.textContent.split(
 <script type="module">
 const S = [{"vid": "showpieces/loom-ring.mp4", "vidp": "showpieces/loom-loop.mp4", "img": "showpieces/loom.jpg", "ar": 1.7777777777777777, "t": "<b>Loom</b> \u00b7 Title film \u00b7 15 s"}, {"vid": "showpieces/digit-ring.mp4", "vidp": "showpieces/digit-loop.mp4", "img": "showpieces/digit.jpg", "ar": 1.7777777777777777, "t": "<b>The sixth digit</b> \u00b7 Bank fraud warning \u00b7 26 s"}, {"vid": "showpieces/seat-ring.mp4", "vidp": "showpieces/seat-loop.mp4", "img": "showpieces/seat.jpg", "ar": 1.7777777777777777, "t": "<b>Your seat</b> \u00b7 Story film for an airline \u00b7 28 s"}, {"vid": "films/F03-souq-winter-edit-ring.mp4", "vidp": "films/F03-souq-winter-edit-loop.mp4", "img": "films/F03-souq-winter-edit.jpg", "ar": 1.7777777777777777, "t": "<b>The Winter Edit, Meridian Galleria</b> \u00b7 Season campaign ad / kinetic type \u00b7 15 s"}, {"vid": "films/F04-tally-app-promo-ring.mp4", "vidp": "films/F04-tally-app-promo-loop.mp4", "img": "films/F04-tally-app-promo.jpg", "ar": 1.7777777777777777, "t": "<b>Tally, an app launch film</b> \u00b7 UI / app promo \u00b7 18.75 s"}, {"vid": "films/F01-form-design-week-ring.mp4", "vidp": "films/F01-form-design-week-loop.mp4", "img": "films/F01-form-design-week.jpg", "ar": 1.7777777777777777, "t": "<b>FORM, Doha Design Week</b> \u00b7 Event opener / title sequence \u00b7 17 s"}, {"vid": "films/F02-lumen-logo-sting-ring.mp4", "vidp": "films/F02-lumen-logo-sting-loop.mp4", "img": "films/F02-lumen-logo-sting.jpg", "ar": 1.7777777777777777, "t": "<b>Lumen, a logo sting in three sizes</b> \u00b7 Logo sting / motion identity \u00b7 12 s"}, {"img": "ring/media/a/gs7-r3.jpg", "ar": 1.478743068391867, "t": "<b>GAC GS7 launch night</b> \u00b7 Car launch \u00b7 designed in 3D"}, {"img": "ring/media/found/case-oo/evening.jpg", "ar": 1.7699115044247788, "t": "<b>Ooredoo Family Day 2026</b> \u00b7 Family day, outdoors \u00b7 designed in 3D"}, {"img": "ring/media/a/qr-wide.jpg", "ar": 1.5037593984962405, "t": "<b>Qatar Airways stand</b> \u00b7 Exhibition stand \u00b7 designed in 3D"}, {"img": "ring/media/found/case-gree/hall.jpg", "ar": 1.7679558011049723, "t": "<b>Gree stand, Build Your Home</b> \u00b7 Exhibition stand \u00b7 designed in 3D"}];
 const N = S.length, track = document.querySelector('.track'), cards = [...document.querySelectorAll('.card')], tag = document.querySelector('.tag'), count = document.querySelector('.count'), hint = document.querySelector('.hint');
-const isPhone = () => innerWidth < 760, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const upright = matchMedia('(max-width:760px),(orientation:portrait)'), isPhone = () => upright.matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function plain() {                                     // no 3D on this device: the screens as a plain grid, the page goes on
   document.body.classList.add('nogl'); cards.forEach((c) => c.classList.toggle('on', c.dataset.g === 'hero'));
   document.querySelector('.fall').innerHTML = S.map((s) => `<img src="${s.img}" alt="" loading="lazy">`).join('');
