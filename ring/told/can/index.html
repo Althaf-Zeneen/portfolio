@@ -56,10 +56,11 @@ figcaption{padding-top:10px;color:var(--dim)}
 .lb.on{display:flex}.lb img{max-width:100%;max-height:100%}
 @media (max-width:860px){.cover,.two,.grid,.grid.n3{grid-template-columns:minmax(0,1fr)}.cover figure{order:-1}.moves.n4,.moves.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.two.r .txt{order:2}}
 </style>
+<style data-snd>.sndh{position:relative}.ps{position:absolute;z-index:4;top:12px;right:12px;min-height:44px;min-width:152px;padding:0 18px;border:0;border-radius:22px;background:#ECE7DC;color:#0b0b0a;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 2px 14px rgba(0,0,0,.35)}.ps[aria-pressed=true]{background:rgba(11,11,10,.72);color:#fff}.ps:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
 </head>
 <body>
 <div class="bar mono"><a href="../../../index.html#work">&larr; Back to the work</a><span>Project 01 · concept presentation</span></div>
-<header class="cover"><div><div class="mono k">Ad film · Product · Concept</div><h1>A grip worthy of the name.</h1><p>A drink called Death Grip, sold in eleven seconds: a god of thunder reaches for the can, the name lands behind it, the hand closes and lightning runs through the grip.</p></div><figure><video src="../../media/found/v04-clean.mp4" poster="../../media/found/v04-p.jpg" controls muted playsinline preload="none"></video><figcaption class="mono">The film · first 11 seconds</figcaption></figure></header>
+<header class="cover"><div><div class="mono k">Ad film · Product · Concept</div><h1>A grip worthy of the name.</h1><p>A drink called Death Grip, sold in eleven seconds: a god of thunder reaches for the can, the name lands behind it, the hand closes and lightning runs through the grip.</p></div><figure class="sndh"><video src="../../media/found/v04-clean.mp4?s=1" poster="../../media/found/v04-p.jpg" controls muted playsinline preload="none"></video><button type="button" class="ps" aria-pressed="false">Play with sound</button><figcaption class="mono">The film · first 11 seconds</figcaption></figure></header>
 <section class="pg"><div class="pg-h"><b>01</b><h2>The film in four beats</h2></div><ol class="moves n4 ph">
 <li><b>01</b><a class="z" href="../../media/found/case-can/f1.jpg"><img src="../../media/found/case-can/f1.jpg" alt="The stage. A small gold table in the clouds, the can alone on it, lit from inside."></a><p>The stage. A small gold table in the clouds, the can alone on it, lit from inside.</p></li>
 <li><b>02</b><a class="z" href="../../media/found/case-can/f2.jpg"><img src="../../media/found/case-can/f2.jpg" alt="The reach. He leans in and the first lightning jumps from his hand."></a><p>The reach. He leans in and the first lightning jumps from his hand.</p></li>
@@ -73,6 +74,24 @@ figcaption{padding-top:10px;color:var(--dim)}
   document.addEventListener('click', (ev) => { const a = ev.target.closest('a.z'); if (!a) return; ev.preventDefault(); big.src = a.href; lb.classList.add('on'); });
   lb.addEventListener('click', () => { lb.classList.remove('on'); big.removeAttribute('src'); });
   addEventListener('keydown', (ev) => { if (ev.key === 'Escape') lb.click(); }); })();
+</script>
+<script data-snd>
+// sound: a browser starts every film muted; one tap starts it from the beginning with its sound. Only one film sounds at a time.
+(() => {
+  const all = [...document.querySelectorAll('.ps')], film = (b) => b.parentNode.querySelector('video');
+  const say = (b) => { const v = film(b), on = v && !v.muted; const word = on ? 'Mute' : 'Play with sound'; if (b.textContent !== word) { b.textContent = word; b.setAttribute('aria-pressed', !!on); } };      // only when it changes: the watcher below sees this button too
+  all.forEach((b) => {
+    const hook = () => { const v = film(b); if (!v || v.dataset.snd) return; v.dataset.snd = 1; v.addEventListener('volumechange', () => say(b)); v.addEventListener('ended', () => { v.muted = true; v.loop = true; v.play().catch(() => {}); }); };
+    hook(); new MutationObserver(() => { hook(); say(b); }).observe(b.parentNode, { childList: true, subtree: true });
+    b.addEventListener('click', () => {
+      const v = film(b); if (!v) return;
+      if (!v.muted) { v.muted = true; v.loop = true; return; }
+      all.forEach((o) => { const w = film(o); if (w && w !== v) w.muted = true; });
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      delete v.dataset.rest; v.muted = false; v.volume = 1; v.loop = false; v.currentTime = 0; v.play().catch(() => {});
+    });
+  });
+})();
 </script>
 </body>
 </html>

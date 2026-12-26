@@ -14,13 +14,14 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/room.css">
 
+<style data-snd>.sndh{position:relative}.ps{position:absolute;z-index:4;top:12px;right:12px;min-height:44px;min-width:152px;padding:0 18px;border:0;border-radius:22px;background:#ECE7DC;color:#0b0b0a;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 2px 14px rgba(0,0,0,.35)}.ps[aria-pressed=true]{background:rgba(11,11,10,.72);color:#fff}.ps:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
 </head>
 <body class="dark room">
 
 <header class="bar-top"><a class="mono" href="../../index.html">Althaf Seneen</a><nav class="mono"><a href="../../index.html#films">Films</a><a class="opt" href="../../spaces.html">Spaces</a><a href="#contact">Contact</a></nav></header>
 <header class="hero"><img src="img/p08_1.jpg" alt="The Car of the Century">
 <div class="wrap"><span class="eyebrow">Concept · Car launch</span><h1>The Car of the Century</h1><div class="meta"><div><b>Client</b>Not named</div><div><b>Type</b>Car launch</div><div><b>Role</b>Concept and 3D visualisation</div><div><b>Shown as</b>Concept visual</div></div></div></header>
-<!-- w26 film --><section class="rise"><div class="wrap"><span class="eyebrow">Film</span><h2>The launch, walked through</h2><video src="film.mp4" poster="film.jpg" width="1682" height="1080" autoplay muted loop playsinline controls style="width:100%;height:auto"></video></div></section><!-- w26 film -->
+<!-- w26 film --><section class="rise"><div class="wrap"><span class="eyebrow">Film</span><h2>The launch, walked through</h2><div class="sndh"><video src="film.mp4?s=1" poster="film.jpg" width="1682" height="1080" autoplay muted loop playsinline controls style="width:100%;height:auto"></video><button type="button" class="ps" aria-pressed="false">Play with sound</button></div></div></section><!-- w26 film -->
 <section class="rise"><div class="wrap"><span class="eyebrow">The brief</span><h2>A futuristic, immersive unveiling that carries innovation, design and next-generation mobility.</h2><p>The unveiling was designed as a futuristic and immersive launch experience. Guests arrive through a lit corridor of screens, the cars stand on their own islands around the room, and lounge tables keep people moving between them until the reveal on the main stage.</p><p class="note">Concept visuals. The design is shown in 3D with AI-assisted rendering; the venue, the people and the surroundings are illustration, not photographs of a built event.</p></div></section>
 <section class="rise"><div class="wrap stack"><span class="eyebrow">The room</span><h2>Cars on islands, guests in between</h2><figure><img src="img/p08_1.jpg" alt="The Car of the Century" loading="lazy"></figure><div class="two wide16"><figure><img src="img/p07_1.jpg" alt="The Car of the Century" loading="lazy"></figure><figure><img src="img/p08_3.jpg" alt="The Car of the Century" loading="lazy"></figure></div></div></section>
 <section class="rise"><div class="wrap next"><div><span class="eyebrow">Next project</span><br><a href="../ewaa-hotels-booth/index.html">Ewaa Hotels booth →</a></div><a class="mono" href="../../spaces.html" style="font-size:12px;font-weight:500">All work</a></div></section>
@@ -32,6 +33,24 @@
 </footer>
 <script>
 for (const el of document.querySelectorAll('.rise')) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { el.classList.add('in'); o.disconnect(); } }, { threshold: 0, rootMargin: '0px 0px -8% 0px' }).observe(el); // threshold 0: a section taller than the screen (a phone) would never reach a share of itself
+</script>
+<script data-snd>
+// sound: a browser starts every film muted; one tap starts it from the beginning with its sound. Only one film sounds at a time.
+(() => {
+  const all = [...document.querySelectorAll('.ps')], film = (b) => b.parentNode.querySelector('video');
+  const say = (b) => { const v = film(b), on = v && !v.muted; const word = on ? 'Mute' : 'Play with sound'; if (b.textContent !== word) { b.textContent = word; b.setAttribute('aria-pressed', !!on); } };      // only when it changes: the watcher below sees this button too
+  all.forEach((b) => {
+    const hook = () => { const v = film(b); if (!v || v.dataset.snd) return; v.dataset.snd = 1; v.addEventListener('volumechange', () => say(b)); v.addEventListener('ended', () => { v.muted = true; v.loop = true; v.play().catch(() => {}); }); };
+    hook(); new MutationObserver(() => { hook(); say(b); }).observe(b.parentNode, { childList: true, subtree: true });
+    b.addEventListener('click', () => {
+      const v = film(b); if (!v) return;
+      if (!v.muted) { v.muted = true; v.loop = true; return; }
+      all.forEach((o) => { const w = film(o); if (w && w !== v) w.muted = true; });
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      delete v.dataset.rest; v.muted = false; v.volume = 1; v.loop = false; v.currentTime = 0; v.play().catch(() => {});
+    });
+  });
+})();
 </script>
 </body>
 </html>
